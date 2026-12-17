@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vignesh V – Senior UI/UX Designer</title>
+<meta name="claude:search" content="Portfolio of Vignesh V, a Senior UI/UX and Product Designer from Chennai. A zoom-through scroll experience: scrolling flies the camera into the page, revealing intro, about, projects, experience, skills and contact over a moving starfield and rings.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080a;--fg:#f4f4f0;--mut:#9a9a94;--card:#14161a;--line:#2a2c32;--ac:#b6f23c;--acfg:#07080a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f3ec;--fg:#111;--mut:#5c5c56;--card:#fff;--line:#d8d7cd;--ac:#4f7d00;--acfg:#fff}}
+:root[data-theme="light"]{--bg:#f4f3ec;--fg:#111;--mut:#5c5c56;--card:#fff;--line:#d8d7cd;--ac:#4f7d00;--acfg:#fff}
+:root[data-theme="dark"]{--bg:#07080a;--fg:#f4f4f0;--mut:#9a9a94;--card:#14161a;--line:#2a2c32;--ac:#b6f23c;--acfg:#07080a}
+*{box-sizing:border-box;margin:0}
+html{height:100%}body{background:var(--bg);color:var(--fg);font-family:"Space Grotesk",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#sp{height:1250vh}
+.btn.xl{font-size:clamp(1.1rem,3vw,1.8rem);padding:20px 44px;margin-top:34px;transition:transform .3s,box-shadow .3s}
+.btn.xl:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 18px 50px -12px var(--ac)}
+.btn.xl i{font-style:normal;display:inline-block;transition:transform .3s}
+.btn.xl:hover i{transform:translate(4px,-4px)}
+.stage{position:fixed;inset:0;overflow:hidden;perspective:1400px}
+#st{position:absolute;inset:0;width:100%;height:100%}
+#cam{position:absolute;inset:0;transform-style:preserve-3d}
+.L{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12vh 6vw;opacity:0;visibility:hidden;will-change:transform,opacity}
+.L>div{max-width:1000px;width:100%}
+.k{color:var(--ac);letter-spacing:.25em;text-transform:uppercase;font-size:.8rem;margin-bottom:18px;display:block}
+h1{font-size:clamp(4rem,19vw,17rem);line-height:.9;letter-spacing:-.06em}
+h1 span{display:inline-block;opacity:0;transform:translateY(60%) rotate(6deg);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+body:not(.ready) h1 span{animation-play-state:paused}
+@keyframes up{to{opacity:1;transform:none}}
+h2{font-size:clamp(2.2rem,7vw,6rem);line-height:1;letter-spacing:-.04em}
+h2 em,h1 em{font-style:normal;color:var(--ac)}
+.sub{color:var(--mut);font-size:clamp(1rem,2vw,1.4rem);margin-top:22px}
+.row{display:flex;gap:clamp(20px,6vw,70px);justify-content:center;margin-top:44px;flex-wrap:wrap}
+.row strong{display:block;font-size:clamp(2rem,6vw,4.5rem);color:var(--ac)}.row span{color:var(--mut);font-size:.85rem}
+.pj{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,4vw,50px);align-items:center;text-align:left}
+.pv{aspect-ratio:4/3;border-radius:26px;display:grid;place-items:center;font-size:clamp(4rem,12vw,9rem);color:rgba(255,255,255,.85);box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+.pv.im{aspect-ratio:16/9;padding:0;overflow:hidden;display:block;position:relative}
+.pv.im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.pv.im:hover img{transform:scale(1.05)}
+.pv.im:after{content:"View on Behance ↗";position:absolute;right:14px;bottom:14px;background:var(--ac);color:var(--acfg);padding:8px 14px;border-radius:99px;font-size:.8rem;font-weight:700;opacity:0;transform:translateY(8px);transition:.35s}
+.pv.im:hover:after{opacity:1;transform:none}
+.pj h2{font-size:clamp(1.8rem,5vw,3.8rem)}.pj p{color:var(--mut);margin:14px 0 18px;font-size:1.05rem}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 12px;margin:0 6px 6px 0;font-size:.8rem;color:var(--mut);background:var(--card)}
+.btn{display:inline-block;margin-top:16px;padding:13px 26px;border-radius:99px;background:var(--ac);color:var(--acfg);font-weight:700}
+.jobs{display:grid;gap:12px;text-align:left;margin-top:34px}
+.job{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
+.job b{font-size:clamp(1.05rem,2.4vw,1.6rem)}.job span{color:var(--mut)}.job i{font-style:normal;color:var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+.chips span{border:1px solid var(--line);background:var(--card);padding:12px 22px;border-radius:99px;font-size:clamp(.95rem,2vw,1.3rem)}
+.chips span:nth-child(3n){border-color:var(--ac);color:var(--ac)}
+.big{font-size:clamp(3rem,13vw,11rem);font-weight:700;letter-spacing:-.05em;line-height:1;display:inline-block}
+.hud{position:fixed;z-index:20;pointer-events:none}
+.top{top:0;left:0;right:0;display:flex;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top,0px)) 5vw 0;font-size:.9rem}
+.top *{pointer-events:auto}
+.dots{right:2vw;top:50%;transform:translateY(-50%);display:grid;gap:12px}
+.dots button{pointer-events:auto;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--mut);background:none;cursor:pointer;padding:0;transition:.3s;position:relative}
+.dots button.on{background:var(--ac);border-color:var(--ac);transform:scale(1.5)}
+.dots button:hover:after{content:attr(title);position:absolute;right:20px;top:-4px;font-size:.75rem;white-space:nowrap;color:var(--fg)}
+.hint{left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);color:var(--mut);font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;text-align:center;transition:opacity .5s}
+.hint i{display:block;margin:8px auto 0;width:1.5px;height:34px;background:var(--ac);animation:dr 1.6s infinite}
+@keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.cnt{left:5vw;bottom:calc(26px + env(safe-area-inset-bottom,0px));font-size:.85rem;color:var(--mut)}.cnt b{color:var(--ac);font-size:1.4rem}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--ac);z-index:30}
+#pre{position:fixed;inset:0;background:var(--bg);z-index:60;display:grid;place-items:center;font-size:clamp(5rem,20vw,14rem);font-weight:700;color:var(--ac);letter-spacing:-.05em;transition:transform .9s cubic-bezier(.76,0,.24,1)}
+#pre.go{transform:translateY(-100%)}
+.cr{position:fixed;top:0;left:0;width:36px;height:36px;margin:-18px 0 0 -18px;border:1.5px solid var(--ac);border-radius:50%;pointer-events:none;z-index:50;display:none;transition:width .25s,height .25s,margin .25s}
+@media (hover:hover) and (pointer:fine){.cr{display:block}body,a,button{cursor:none}}
+body.hl .cr{width:64px;height:64px;margin:-32px 0 0 -32px;background:color-mix(in srgb,var(--ac) 22%,transparent)}
+.dense h2{font-size:clamp(1.8rem,5vw,3.6rem)}
+.grp{margin-top:20px;text-align:left}
+.grp small{color:var(--ac);letter-spacing:.2em;text-transform:uppercase;font-size:.72rem}
+.grp .chips{margin-top:8px;justify-content:flex-start;gap:8px}
+.grp .chips span{padding:7px 15px;font-size:clamp(.78rem,1.5vw,1rem)}
+@media(max-width:700px){.grp{text-align:center}.grp .chips{justify-content:center}}
+@media(max-width:700px){.pj{grid-template-columns:1fr;text-align:center}.dots{display:none}}
+@media (prefers-reduced-motion:reduce){#sp,#st,#pre,.hint{display:none}.stage{position:static;overflow:visible}.L{position:relative;min-height:100vh;opacity:1;visibility:visible}h1 span{opacity:1;transform:none;animation:none}}
+</style>
+</head>
+<body>
+<div id="pre">0</div><div class="cr" id="cr"></div><div id="bar"></div>
+<div id="sp"></div>
+<div class="stage"><canvas id="st"></canvas><div id="cam">
+
+<section class="L" data-t="Intro" data-o="46% 56%"><div>
+  <span class="k" data-p="-.25">Senior UI/UX Designer · Chennai</span>
+  <h1 data-p=".12"><span style="animation-delay:.1s">V</span><span style="animation-delay:.16s">i</span><span style="animation-delay:.22s">g</span><span style="animation-delay:.28s">n</span><span style="animation-delay:.34s">e</span><span style="animation-delay:.4s">s</span><span style="animation-delay:.46s">h</span><em>.</em></h1>
+  <p class="sub" data-p="-.2">Keep scrolling. Dive into my work.</p>
+</div></section>
+
+<section class="L" data-t="About" data-o="50% 50%"><div>
+  <span class="k" data-p="-.2">About</span>
+  <h2 data-p=".1">I turn complex workflows into <em>simple interfaces</em> people enjoy.</h2>
+  <div class="row" data-p=".3"><div><strong>4.5+</strong><span>Years of experience</span></div><div><strong>5</strong><span>Teams</span></div><div><strong>2</strong><span>Countries</span></div></div>
+</div></section>
+
+<section class="L" data-t="More work" data-o="50% 55%" id="more"><div>
+  <span class="k" data-p="-.2">More work</span>
+  <h2 data-p=".08">There’s more where <em>this came from.</em></h2>
+  <p class="sub" data-p=".02">More case studies, redesigns and explorations are on my Behance profile.</p>
+  <a class="btn xl" id="bh" data-p=".25" href="https://www.behance.net/" target="_blank" rel="noopener">View more projects <i>↗</i></a>
+</div></section>
+
+<section class="L" data-t="Experience" data-o="30% 40%" id="exp"><div>
+  <span class="k" data-p="-.2">Experience</span>
+  <h2 data-p=".05">Five roles, <em>one craft.</em></h2>
+  <div class="jobs">
+   <div class="job" data-p=".05"><b>Senior UI/UX Designer · Recochain</b><span><i>Feb 2026 – Present</i> · Chennai</span></div>
+   <div class="job" data-p=".1"><b>Senior UI/UX Designer · Akiko Sherman Infotech</b><span>May – Nov 2025</span></div>
+   <div class="job" data-p=".15"><b>UI Designer · Freelance</b><span>Feb – May 2025</span></div>
+   <div class="job" data-p=".2"><b>UI/UX Designer · RxMed</b><span>Oct 2023 – Jan 2025 · Singapore, Remote</span></div>
+   <div class="job" data-p=".25"><b>Associate Consultant · BAssure Solutions</b><span>Dec 2021 – Oct 2023</span></div>
+  </div>
+</div></section>
+
+<section class="L dense" data-t="Skills" data-o="70% 60%"><div>
+  <span class="k" data-p="-.2">Design skills</span>
+  <h2 data-p=".05">What I do <em>best.</em></h2>
+  <div id="chips"></div>
+</div></section>
+
+<section class="L dense" data-t="Tools" data-o="25% 55%"><div>
+  <span class="k" data-p="-.2">Tools and code</span>
+  <h2 data-p=".05">Design that <em>ships,</em> because I code too.</h2>
+  <div id="chips2"></div>
+</div></section>
+
+<section class="L" data-t="Contact" data-o="50% 50%"><div>
+  <span class="k" data-p="-.2">Open to Senior UI/UX and Product Designer roles</span>
+  <a class="big" data-p=".05" href="mailto:vigneshengineer07@gmail.com">Let’s talk →</a>
+  <p class="sub" data-p="-.1">vigneshengineer07@gmail.com · Chennai, India</p>
+</div></section>
+
+</div></div>
+<div class="hud top"><b>Vignesh<span style="color:var(--ac)">.</span></b><a href="mailto:vigneshengineer07@gmail.com">Say hello</a></div>
+<div class="hud dots" id="dots"></div>
+<div class="hud hint" id="hint">Scroll to zoom<i></i></div>
+<div class="hud cnt"><b id="cn">01</b> / <span id="ct">00</span> · <span id="cl">Intro</span></div>
+
+<script>
+// ===== EDIT THESE: your real case studies =====
+var IMG1="images/life-insurance-platform.jpg";
+var IMG2="images/csk-ticketing-journey.jpg";
+var IMG3="images/athena-learning-platform.jpg";
+var BEHANCE="https://www.behance.net/"; // put your Behance PROFILE link here
+var PROJECTS=[
+ {t:"Life Insurance Platform Redesign",d:"A user-centric redesign that simplifies life insurance for Tier 2 and Tier 3 cities: faster onboarding, higher trust, better conversion.",tags:["UX/UI case study","Web and mobile","Research · Design · Prototype"],c:["#2563eb","#22d3ee"],e:"◐",u:"https://www.behance.net/gallery/221494181/Life-Insurance-Landing-Page",img:IMG1,l:"View on Behance →"},
+ {t:"CSK Ticketing Journey",d:"Redesigning the match ticket booking experience for Chennai Super Kings fans, from discovering matches to booking.",tags:["UX/UI case study","User research","Web"],c:["#fdd835","#f59f00"],e:"◧",u:"https://www.behance.net/gallery/180663483/CSK-Ticket-Booking-Application",img:IMG2,l:"View on Behance →"},
+ {t:"Athena Learning Platform",d:"A role-based learning and training management system with unified dashboards for learners, trainers, job architects and admins.",tags:["UX/UI case study","Multi-role web app","Dashboards"],c:["#2563eb","#60a5fa"],e:"◉",u:"https://www.behance.net/gallery/217921919/Learning-Management-WebApplication",img:IMG3,l:"View on Behance →"}
+];
+var SKILLS={"UX research and strategy":["User research","Personas","User flows","Journey mapping","Information architecture","Wireframing","Usability testing","Heuristic evaluation","UX strategy","Product thinking"],"UI and visual design":["Visual design","Design systems","Component libraries","Typography","Color theory","Responsive design","Mobile app design","Dashboard design","Iconography","Micro-interactions","Accessibility (WCAG)"],"Domains":["B2B SaaS","Enterprise apps","E-commerce","Healthcare","Web applications","Mobile applications"]};
+var SKILLS2={"Design tools":["Figma","FigJam","Adobe XD","Photoshop","Sketch","Miro","Auto layout","Interactive prototyping","Design tokens"],"Front-end":["HTML","CSS","JavaScript","React","Responsive layouts","Developer handoff"],"Ways of working":["Stakeholder communication","Design critique","Agile collaboration","Cross-functional teams","Remote work","Presenting design decisions"]};
+function grp(o,id){var i=0;$(id).innerHTML=Object.keys(o).map(function(k){return '<div class="grp" data-p="'+(i++*.12).toFixed(2)+'"><small>'+k+'</small><div class="chips">'+o[k].map(function(t){return '<span>'+t+'</span>'}).join("")+'</div></div>'}).join("")}
+// ==============================================
+var $=function(s){return document.querySelector(s)},cam=$("#cam"),exp=$("#exp");
+$("#bh").href=BEHANCE;
+PROJECTS.forEach(function(p,i){var s=document.createElement("section");s.className="L";s.dataset.t="Work "+(i+1);s.dataset.o=["30% 40%","70% 45%","50% 60%"][i];
+ s.innerHTML='<div class="pj">'+(p.img?'<a class="pv im" data-p=".2" href="'+p.u+'" target="_blank" rel="noopener" aria-label="Open case study"><img src="'+p.img+'" alt="'+p.t+' case study cover"></a>':'<div class="pv" data-p=".2" style="background:linear-gradient(135deg,'+p.c[0]+','+p.c[1]+')">'+p.e+'</div>')+'<div><span class="k" data-p="-.2">Selected work 0'+(i+1)+'</span><h2 data-p=".1">'+p.t+'</h2><p data-p=".05">'+p.d+'</p><div data-p=".15">'+p.tags.map(function(g){return '<span class="pill">'+g+'</span>'}).join("")+'</div><a class="btn" data-p=".25" href="'+p.u+'"'+(p.u!="#"?' target="_blank" rel="noopener"':'')+'>'+(p.l||"View case study →")+'</a></div></div>';
+ cam.insertBefore(s,$("#more"))});
+grp(SKILLS,"#chips");grp(SKILLS2,"#chips2");
+var Ls=[].slice.call(document.querySelectorAll(".L")),N=Ls.length,P=Ls.map(function(L){return [].slice.call(L.querySelectorAll("[data-p]"))});
+$("#ct").textContent=("0"+N).slice(-2);
+var dots=$("#dots");Ls.forEach(function(L,i){var b=document.createElement("button");b.title=L.dataset.t;b.onclick=function(){scrollTo({top:i/(N-1)*(document.documentElement.scrollHeight-innerHeight),behavior:"smooth"})};dots.appendChild(b);L.style.transformOrigin=L.dataset.o});
+var DB=[].slice.call(dots.children);
+// preloader
+(function(){var n=$("#pre"),t0=performance.now();(function f(t){var k=Math.min((t-t0)/1300,1);n.textContent=Math.round(100*k);if(k<1)requestAnimationFrame(f);else{n.classList.add("go");document.body.classList.add("ready");setTimeout(function(){n.style.display="none"},1000)}})(t0)})();
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+var cv=$("#st"),cx=cv.getContext("2d"),W,H,S=[],ac="#b6f23c",tgt=0,cur=0,mx=0,my=0,cmx=0,cmy=0,fr=0;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener("resize",rs);
+for(var i=0;i<260;i++)S.push({x:Math.random()-.5,y:Math.random()-.5,z:Math.random()});
+function cl(v,a,b){return Math.min(Math.max(v,a),b)}
+function sc(){var m=document.documentElement.scrollHeight-innerHeight;tgt=m>0?scrollY/m*(N-1):0;$("#bar").style.width=(m>0?scrollY/m*100:0)+"%";if(scrollY>20)$("#hint").style.opacity=0}
+addEventListener("scroll",sc,{passive:true});sc();
+addEventListener("mousemove",function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;var c=$("#cr");c.style.transform="translate("+e.clientX+"px,"+e.clientY+"px)"});
+document.querySelectorAll("a,button").forEach(function(a){a.addEventListener("mouseenter",function(){document.body.classList.add("hl")});a.addEventListener("mouseleave",function(){document.body.classList.remove("hl")})});
+function frame(){fr++;if(fr%40==1)ac=getComputedStyle(document.documentElement).getPropertyValue("--ac").trim()||ac;
+ cur+=(tgt-cur)*.075;cmx+=(mx-cmx)*.06;cmy+=(my-cmy)*.06;
+ cam.style.transform="rotateY("+cmx*5+"deg) rotateX("+(-cmy*4)+"deg)";
+ var act=0;
+ Ls.forEach(function(L,i){var d=cur-i,e=(d<0?-1:1)*Math.max(Math.abs(d)-.12,0),s=Math.exp(e*1.75),o=e<0?cl(1+e*1.4,0,1):cl(1-e*1.7,0,1);
+  if(Math.abs(d)<.5)act=i;
+  if(o<.01){L.style.visibility="hidden";return}
+  L.style.visibility="visible";L.style.opacity=o;L.style.transform="scale("+s+")";L.style.pointerEvents=o>.6?"auto":"none";
+  var b=Math.min(Math.abs(e)*9,10);L.style.filter=b>.4?"blur("+b.toFixed(1)+"px)":"none";
+  P[i].forEach(function(c){c.style.transform="scale("+Math.exp(e*parseFloat(c.dataset.p)*1.5).toFixed(3)+")"})});
+ DB.forEach(function(b,i){b.classList.toggle("on",i==act)});$("#cn").textContent=("0"+(act+1)).slice(-2);$("#cl").textContent=Ls[act].dataset.t;
+ // stars + rings fly toward the camera
+ cx.clearRect(0,0,W,H);cx.fillStyle=ac;cx.strokeStyle=ac;var sp=cur*.16;
+ S.forEach(function(s){var z=((s.z-sp)%1+1)%1,r=1/(z*4+.25),a=Math.min(1,z*8)*Math.min(1,(1-z)*8)*.8;
+  cx.globalAlpha=a;cx.beginPath();cx.arc(W/2+s.x*W*r*.7-cmx*30*r,H/2+s.y*W*r*.7-cmy*30*r,Math.min(r*.9,3.2),0,6.283);cx.fill()});
+ cx.lineWidth=1.5;for(var k=0;k<7;k++){var z=((k/7-sp)%1+1)%1,r=1/(z*4+.25);cx.globalAlpha=Math.min(1,z*8)*Math.min(1,(1-z)*6)*.22;cx.beginPath();cx.arc(W/2,H/2,r*Math.min(W,H)*.16,0,6.283);cx.stroke()}
+ cx.globalAlpha=1;requestAnimationFrame(frame)}
+frame()}
+</script>
+</body>
+</html>
